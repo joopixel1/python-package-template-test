@@ -2,7 +2,7 @@
 
 import pytest
 
-from python_package_template.main import calculate_mean
+from python_package_template_test.main import calculate_mean
 
 pytestmark = pytest.mark.unit
 

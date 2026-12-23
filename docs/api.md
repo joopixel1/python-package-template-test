@@ -1,3 +1,3 @@
 # API Reference
 
-::: python_package_template
+::: python_package_template_test
