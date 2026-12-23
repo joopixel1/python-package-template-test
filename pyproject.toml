@@ -1,0 +1,67 @@
+[project]
+name = "python-package-template"
+version = "0.1.0"
+readme = "README.md"
+requires-python = ">=3.12"
+classifiers = [
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+  "numpy>=2.5.5",
+]
+
+[dependency-groups]
+dev = [
+  "dprint-py>=0.67.2.0",
+  "mbake>=1.5.0",
+  "pyright>=1.1.414",
+  "pytest>=9.2.0",
+  "pytest-cov>=7.1.0",
+  "pytest-mock>=3.17.0",
+  "ruff>=0.17.8",
+]
+docs = [
+  "mkdocs>=1.6.1",
+  "mkdocstrings[python]>=1.0.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[tool]
+[tool.ruff]
+target-version = "py312"
+line-length = 150
+indent-width = 2
+force-exclude = true
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "T100"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+
+[tool.pytest]
+testpaths = ["tests"]
+strict_markers = true
+markers = [
+  "unit: fast and isolated tests",
+  "integration: tests involving external systems or multiple components",
+]
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
